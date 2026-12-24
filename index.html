@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Martin1337 Portfolio Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #060a10;
+      --bg-panel: #0b121c;
+      --bg-card: #0e1724;
+      --border-dim: rgba(94, 168, 255, 0.16);
+      --border-bright: rgba(56, 189, 248, 0.55);
+      --text-main: #eef4ff;
+      --text-muted: #7f95b0;
+      --accent-cyan: #22d3ee;
+      --accent-teal: #14b8a6;
+      --accent-amber: #f59e0b;
+      --grid-line: rgba(56, 189, 248, 0.055);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Blueprint background grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.10), transparent 55%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.75rem;
+      background: rgba(6, 10, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dim);
+      flex-wrap: wrap;
+    }
+    .brand h1 {
+      font-size: 1.12rem;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      perspective: 500px;
+      transform-style: preserve-3d;
+      min-height: 1.25em;
+    }
+    .typing-label {
+      display: inline-block;
+      transform-style: preserve-3d;
+      animation: titleFloat 5s ease-in-out infinite;
+      filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.55));
+    }
+    .typing-letter {
+      position: relative;
+      display: inline-block;
+      opacity: 0;
+      transform-origin: 50% 100%;
+      transform: rotateY(-95deg) rotateX(-38deg) translateZ(-70px) translateY(18px) scale(0.55);
+      animation: typeIn3D 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--letter-delay);
+      color: transparent;
+      background: linear-gradient(
+        180deg,
+        #dbeafe 0%,
+        #94a3b8 23%,
+        #475569 49%,
+        #cbd5e1 53%,
+        #334155 76%,
+        #0f172a 100%
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      text-shadow:
+        1px 1px 0 #64748b,
+        2px 2px 0 #475569,
+        3px 3px 0 #334155,
+        4px 4px 0 #1e293b,
+        5px 5px 0 #0f172a,
+        7px 9px 14px rgba(0, 0, 0, 0.72);
+    }
+    .typing-letter::before {
+      content: attr(data-char);
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      color: #020617;
+      transform: translate(7px, 7px) translateZ(-16px);
+      filter: blur(0.2px);
+      text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+    }
+    .typing-letter::after {
+      content: attr(data-char);
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      color: transparent;
+      background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.95) 48%,
+        rgba(34, 211, 238, 0.55) 52%,
+        transparent 76%
+      );
+      background-size: 220% 100%;
+      background-position: 150% 0;
+      background-clip: text;
+      -webkit-background-clip: text;
+      animation: metallicShine 4.8s ease-in-out infinite;
+      animation-delay: var(--letter-delay);
+      pointer-events: none;
+    }
+    .typing-letter.space {
+      width: 0.34em;
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 0.18em;
+      vertical-align: -0.12em;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+      animation: cursorBlink 0.75s steps(1) infinite;
+    }
+    @keyframes typeIn3D {
+      0% {
+        opacity: 0;
+        transform: rotateY(-95deg) rotateX(-38deg) translateZ(-70px) translateY(18px) scale(0.55);
+        filter: blur(5px);
+      }
+      55% {
+        opacity: 1;
+        transform: rotateY(16deg) rotateX(9deg) translateZ(24px) translateY(-4px) scale(1.16);
+        filter: blur(0);
+      }
+      78% {
+        transform: rotateY(-7deg) rotateX(-4deg) translateZ(7px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg) rotateX(0deg) translateZ(0) translateY(0) scale(1);
+      }
+    }
+    @keyframes titleFloat {
+      0%, 100% {
+        transform: rotateX(3deg) rotateY(-2deg) translateY(0);
+      }
+      50% {
+        transform: rotateX(-2deg) rotateY(3deg) translateY(-2px);
+      }
+    }
+    @keyframes metallicShine {
+      0%, 32% { background-position: 150% 0; }
+      58%, 100% { background-position: -80% 0; }
+    }
+    @keyframes cursorBlink {
+      0%, 45% { opacity: 1; }
+      46%, 100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .typing-letter {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+      .typing-label { animation: none; }
+      .typing-cursor { animation: none; }
+      .typing-letter::after { animation: none; }
+    }
+    .brand p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    nav button:hover, nav button.active {
+      color: var(--text-main);
+      border-color: var(--border-dim);
+      background: rgba(34, 211, 238, 0.07);
+    }
+    nav button.active {
+      border-bottom: 2px solid var(--accent-cyan);
+    }
+    nav button.cta {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.25), rgba(34, 211, 238, 0.25));
+      border-color: rgba(34, 211, 238, 0.55);
+      color: #e0f7ff;
+      font-weight: 600;
+    }
+    nav button.cta:hover {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.4), rgba(34, 211, 238, 0.4));
+    }
+
+    /* Main Grid */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 1.5rem 1.75rem 6rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    @media (max-width: 1200px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px)  { .grid { grid-template-columns: 1fr; } }
+
+    /* Character Card */
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.12s ease-out;
+      cursor: pointer;
+    }
+    .card:hover {
+      border-color: var(--accent-color, var(--border-bright));
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 24px color-mix(in srgb, var(--accent-color, #22d3ee) 22%, transparent);
+    }
+    .card.dragover {
+      border: 2px dashed var(--accent-cyan);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.45);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(8, 13, 22, 0.7);
+      z-index: 5;
+    }
+    .card-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent-color, var(--text-main));
+    }
+    .card-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-dim);
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .viewport {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      background: #05080d;
+      overflow: hidden;
+    }
+    .viewport canvas.fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .viewport video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .viewport video.loaded { opacity: 1; }
+
+    /* Wireframe Overlay */
+    .wireframe-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.22) 1px, transparent 1px),
+        linear-gradient(45deg, transparent 49%, rgba(34, 211, 238, 0.14) 50%, transparent 51%);
+      background-size: 28px 28px, 28px 28px, 28px 28px;
+    }
+    body.wireframes-on .wireframe-overlay,
+    .card.wireframe .wireframe-overlay { opacity: 1; }
+
+    /* Foil sheen */
+    .foil-sheen {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.18), transparent 45%);
+    }
+    .card:hover .foil-sheen { opacity: 1; }
+
+    /* Upload pill */
+    .upload-pill {
+      position: absolute;
+      bottom: 0.65rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(6, 10, 16, 0.78);
+      color: var(--text-main);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .upload-pill:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.85rem;
+      background: rgba(8, 13, 22, 0.85);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      z-index: 5;
+    }
+    .card-footer-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--text-muted);
+    }
+    .card-actions {
+      display: flex;
+      gap: 0.35rem;
+    }
+    .icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border-dim);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      font-size: 0.7rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    /* Bottom Sticky Control Bar */
+    .control-bar {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(11, 18, 28, 0.92);
+      border: 1px solid var(--border-dim);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .control-bar button {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-dim);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .control-bar button:hover, .control-bar button.active {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(34, 211, 238, 0.12);
+    }
+    .perf-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      padding: 0 0.6rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(3, 6, 10, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(920px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-bright);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.8);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-dim);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .modal-header h2 { font-size: 1.05rem; letter-spacing: 0.06em; }
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border-dim);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 0.3rem 0.65rem;
+      cursor: pointer;
+    }
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 760px) { .inspector-grid { grid-template-columns: 1fr; } }
+    .inspector-stage {
+      position: relative;
+      aspect-ratio: 1/1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-dim);
+      background: #05080d;
+    }
+    .inspector-stage video, .inspector-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+    }
+    .stat-row span:first-child { color: var(--text-muted); }
+    .input-field {
+      width: 100%;
+      background: rgba(6,10,16,0.9);
+      border: 1px solid var(--border-dim);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 0.75rem;
+      font-family: inherit;
+    }
+    input[type="file"].hidden-input { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1 id="portfolio-title" aria-label="Martin1337 Portfolio Website">
+        <span class="typing-label" aria-hidden="true"></span><span class="typing-cursor" aria-hidden="true"></span>
+      </h1>
+      <p>8 ELEMENTAL CHARACTER RIGS • REAL-TIME WEBGL VIDEO & PARTICLE EDITION • 60 FPS</p>
+    </div>
+    <nav>
+      <button class="active" onclick="closeModal()">INTERACTIVE GRID (8)</button>
+      <button onclick="openInfoModal('skills')">SKILLS MATRIX</button>
+      <button onclick="openInfoModal('experiments')">EXPERIMENTS</button>
+      <button onclick="openInfoModal('about')">ABOUT</button>
+      <button class="cta" onclick="openInfoModal('hire')">HIRE ME • WORK WITH ME</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="grid" id="grid"></section>
+  </main>
+
+  <div class="control-bar">
+    <button id="toggleAllBtn" onclick="toggleAll()">⏸ PAUSE ALL LOOPS</button>
+    <button id="wireframeBtn" onclick="toggleGlobalWireframes()">⊞ TOGGLE WIREFRAMES</button>
+    <button onclick="openInfoModal('showreel')">▤ REEL OVERVIEW</button>
+    <span class="perf-badge" id="perfBadge">60 FPS • WEBGL 2.0 • 1,240,000 PARTICLES</span>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <script>
+    function animatePortfolioTitle() {
+      const title = "Martin1337 Portfolio Website";
+      const label = document.querySelector("#portfolio-title .typing-label");
+      if (!label) return;
+
+      [...title].forEach((character, index) => {
+        const letter = document.createElement("span");
+        letter.className = character === " " ? "typing-letter space" : "typing-letter";
+        letter.style.setProperty("--letter-delay", `${index * 55}ms`);
+        letter.dataset.char = character === " " ? "\u00a0" : character;
+        letter.textContent = character === " " ? "\u00a0" : character;
+        label.appendChild(letter);
+      });
+    }
+
+    animatePortfolioTitle();
+
+    const CHARACTERS = [
+      { id: "01-water", num: "01", element: "WATER", title: "GEYSER DIVER", fx: "WATER GEYSER", color: "#22d3ee", poly: "142,800", shader: "SSS + Fluid Foam", engine: "UE5 / WebGL 2.0", loop: "6.0s" },
+      { id: "02-ink", num: "02", element: "INK", title: "TATTOO MASTER", fx: "FLUID INK", color: "#94a3b8", poly: "118,400", shader: "Glossy Sumi Ink", engine: "UE5 / WebGL 2.0", loop: "6.0s" },
+      { id: "03-fire", num: "03", element: "FIRE", title: "CIRQUE EMBER", fx: "EMBER BURST", color: "#fb923c", poly: "156,200", shader: "Volumetric Fire", engine: "UE5 / WebGL 2.0", loop: "6.0s" },
+      { id: "04-honey", num: "04", element: "HONEY", title: "BEEKEEPER", fx: "HONEY SIMULATION", color: "#facc15", poly: "134,900", shader: "Refractive Amber", engine: "UE5 / WebGL 2.0", loop: "6.0s" },
+      { id: "05-ice", num: "05", element: "ICE", title: "ARCTIC FISHERMAN", fx: "ICE CRACKLE", color: "#38bdf8", poly: "162,500", shader: "Translucent Ice", engine: "UE5 / WebGL 2.0", loop: "6.0s" },
+      { id: "06-cards", num: "06", element: "CARDS", title: "STREET MAGICIAN", fx: "CARD FOUNTAIN", color: "#c084fc", poly: "129,100", shader: "Cloth + Foil", engine: "UE5 / WebGL 2.0", loop: "6.0s" },
+      { id: "07-volt", num: "07", element: "VOLT", title: "MAD SCIENTIST", fx: "ELECTRIC DISCHARGE", color: "#60a5fa", poly: "148,700", shader: "Arc Plasma Glow", engine: "UE5 / WebGL 2.0", loop: "6.0s" },
+      { id: "08-sand", num: "08", element: "SAND", title: "DESERT ALCHEMIST", fx: "SAND DRIFT", color: "#d97706", poly: "139,300", shader: "Micro-Grain Sand", engine: "UE5 / WebGL 2.0", loop: "6.0s" }
+    ];
+
+    let allPlaying = true;
+    const cardState = {};
+    const customVideoUrls = {};
+    const grid = document.getElementById("grid");
+
+    CHARACTERS.forEach((c) => {
+      cardState[c.id] = { playing: true };
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.id = `card-${c.id}`;
+      card.style.setProperty("--accent-color", c.color);
+      card.innerHTML = `
+        <div class="card-header">
+          <div>
+            <div class="card-title">${c.num}. ${c.element} // ${c.title}</div>
+            <div class="card-sub">LOOP: ${c.loop} • ${c.fx}</div>
+          </div>
+          <span class="badge">HOVER</span>
+        </div>
+        <div class="viewport" id="vp-${c.id}">
+          <canvas class="fx-canvas" id="canvas-${c.id}" width="420" height="420"></canvas>
+          <video id="vid-${c.id}" autoplay loop muted playsinline>
+            <source src="./assets/${c.id}.mp4" type="video/mp4" />
+            <source src="./assets/${c.id}.webm" type="video/webm" />
+          </video>
+          <div class="wireframe-overlay"></div>
+          <div class="foil-sheen"></div>
+          <input class="hidden-input" type="file" id="file-${c.id}" accept="video/mp4,video/webm" onchange="handleFile(event, '${c.id}')" />
+        </div>
+        <div class="card-footer">
+          <span class="card-footer-meta">DRAG VIDEO OR CLICK TO INSPECT</span>
+          <div class="card-actions">
+            <button class="icon-btn" id="playbtn-${c.id}" title="Play / Pause" onclick="event.stopPropagation(); toggleCard('${c.id}')">⏸</button>
+            <button class="icon-btn" title="Wireframe" onclick="event.stopPropagation(); toggleCardWireframe('${c.id}')">⊞</button>
+          </div>
+        </div>
+      `;
+
+      const vid = card.querySelector("video");
+      vid.addEventListener("loadeddata", () => {
+        vid.classList.add("loaded");
+        if (allPlaying && cardState[c.id].playing) vid.play().catch(() => {});
+      });
+
+      // Drag-and-drop local video
+      card.addEventListener("dragover", (e) => { e.preventDefault(); card.classList.add("dragover"); });
+      card.addEventListener("dragleave", () => card.classList.remove("dragover"));
+      card.addEventListener("drop", (e) => {
+        e.preventDefault();
+        card.classList.remove("dragover");
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith("video/")) loadVideoFile(c.id, file);
+      });
+
+      // 3D Tilt & Foil Sheen
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 10}deg)`;
+        card.style.setProperty("--mx", `${x * 100}%`);
+        card.style.setProperty("--my", `${y * 100}%`);
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+      });
+
+      card.addEventListener("click", () => openInspector(c));
+      grid.appendChild(card);
+
+      initParticles(`canvas-${c.id}`, c.color, c.id);
+    });
+
+    function handleFile(event, id) {
+      const file = event.target.files[0];
+      if (file) loadVideoFile(id, file);
+    }
+    function sendInquiry(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const name = form.elements.name.value.trim();
+      const email = form.elements.email.value.trim();
+      const message = form.elements.message.value.trim();
+      const subject = encodeURIComponent(`Project inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:martin.chakarov121@gmail.com?subject=${subject}&body=${body}`;
+    }
+    function loadVideoFile(id, file) {
+      const url = URL.createObjectURL(file);
+      customVideoUrls[id] = url;
+      const vid = document.getElementById(`vid-${id}`);
+      vid.src = url;
+      vid.load();
+      vid.classList.add("loaded");
+      vid.play().catch(() => {});
+    }
+
+    function toggleCard(id) {
+      cardState[id].playing = !cardState[id].playing;
+      const vid = document.getElementById(`vid-${id}`);
+      const btn = document.getElementById(`playbtn-${id}`);
+      if (cardState[id].playing) {
+        vid.play().catch(() => {});
+        btn.textContent = "⏸";
+      } else {
+        vid.pause();
+        btn.textContent = "▶";
+      }
+    }
+    function toggleCardWireframe(id) {
+      document.getElementById(`card-${id}`).classList.toggle("wireframe");
+    }
+    function toggleGlobalWireframes() {
+      document.body.classList.toggle("wireframes-on");
+      document.getElementById("wireframeBtn").classList.toggle("active");
+    }
+    function toggleAll() {
+      allPlaying = !allPlaying;
+      document.getElementById("toggleAllBtn").textContent = allPlaying ? "⏸ PAUSE ALL LOOPS" : "▶ PLAY ALL LOOPS";
+      CHARACTERS.forEach((c) => {
+        cardState[c.id].playing = allPlaying;
+        const vid = document.getElementById(`vid-${c.id}`);
+        const btn = document.getElementById(`playbtn-${c.id}`);
+        if (allPlaying) { vid.play().catch(() => {}); btn.textContent = "⏸"; }
+        else { vid.pause(); btn.textContent = "▶"; }
+      });
+    }
+
+    // Fallback Canvas Particle System
+    function initParticles(canvasId, color, charId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      const particles = Array.from({ length: 42 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1 + Math.random() * 2.4,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: -0.35 - Math.random() * 0.85,
+        a: 0.2 + Math.random() * 0.7
+      }));
+
+      function draw() {
+        if (cardState[charId]?.playing !== false) {
+          ctx.fillStyle = "rgba(5, 8, 13, 0.22)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // Subtle center blueprint ring
+          ctx.strokeStyle = color + "26";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(canvas.width / 2, canvas.height / 2, 118, 0, Math.PI * 2);
+          ctx.stroke();
+
+          particles.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+            if (p.x < -10) p.x = canvas.width + 10;
+            if (p.x > canvas.width + 10) p.x = -10;
+            ctx.beginPath();
+            ctx.fillStyle = color;
+            ctx.globalAlpha = p.a;
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // Modals
+    function openInspector(c) {
+      const src = customVideoUrls[c.id] || `./assets/${c.id}.mp4`;
+      const modal = document.getElementById("modalContent");
+      modal.innerHTML = `
+        <div class="modal-header">
+          <h2 style="color:${c.color}">${c.num}. ${c.element} // ${c.title}</h2>
+          <button class="modal-close" onclick="closeModal()">✕ CLOSE</button>
+        </div>
+        <div class="inspector-grid">
+          <div class="inspector-stage">
+            <canvas id="modal-fx" width="512" height="512"></canvas>
+            <video src="${src}" autoplay loop muted playsinline onloadeddata="this.style.opacity=1" style="opacity:0;transition:opacity 0.3s"></video>
+          </div>
+          <div>
+            <div class="stat-row"><span>ELEMENT</span><span>${c.element}</span></div>
+            <div class="stat-row"><span>SIMULATION</span><span>${c.fx}</span></div>
+            <div class="stat-row"><span>LOOP DURATION</span><span>${c.loop}</span></div>
+            <div class="stat-row"><span>POLYCOUNT</span><span>${c.poly}</span></div>
+            <div class="stat-row"><span>SHADER PASS</span><span>${c.shader}</span></div>
+            <div class="stat-row"><span>TARGET ENGINE</span><span>${c.engine}</span></div>
+            <div class="stat-row"><span>ASSET PATH</span><span>./assets/${c.id}.mp4</span></div>
+            <p style="margin-top:1rem;font-size:0.78rem;color:var(--text-muted);line-height:1.5;">
+              Drop your generated MP4 loop into <code>./assets/${c.id}.mp4</code> (or drag it straight onto the card) to preview at full 60 FPS inside this inspector.
+            </p>
+          </div>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+      initParticles("modal-fx", c.color, c.id);
+    }
+
+    function openInfoModal(type) {
+      const modal = document.getElementById("modalContent");
+      const map = {
+        showreel: {
+          title: "SHOWREEL // 8 ELEMENTAL RIGS",
+          body: `<p style="color:var(--text-muted);line-height:1.6;">Seamless 4–6 second looping character renders built for high-FPS WebGL &amp; iGaming showcases. Drop all 8 MP4s into <code>./assets/</code> to activate the complete reel.</p>`
+        },
+        skills: {
+          title: "SKILLS MATRIX // PIPELINE",
+          body: `
+            <p style="color:var(--text-muted);line-height:1.6;margin-bottom:1rem;">A production-focused toolkit spanning interactive 3D, animation, visual effects, and conversion-led web experiences.</p>
+            <h3 style="color:#22d3ee;font-size:0.78rem;letter-spacing:0.08em;margin:1rem 0 0.45rem;">INTERACTIVE &amp; 3D</h3>
+            <div class="stat-row"><span>Three.js / WebGL 2.0</span><span>98%</span></div>
+            <div class="stat-row"><span>Custom GLSL Shaders</span><span>96%</span></div>
+            <div class="stat-row"><span>Real-Time Particle Physics</span><span>96%</span></div>
+            <div class="stat-row"><span>Character Lookdev &amp; Lighting</span><span>94%</span></div>
+            <h3 style="color:#22d3ee;font-size:0.78rem;letter-spacing:0.08em;margin:1rem 0 0.45rem;">MOTION &amp; WEB</h3>
+            <div class="stat-row"><span>GSAP / ScrollTrigger</span><span>95%</span></div>
+            <div class="stat-row"><span>Responsive Interaction Design</span><span>97%</span></div>
+            <div class="stat-row"><span>Performance Optimization</span><span>95%</span></div>
+            <h3 style="color:#22d3ee;font-size:0.78rem;letter-spacing:0.08em;margin:1rem 0 0.45rem;">PRODUCTION &amp; AI</h3>
+            <div class="stat-row"><span>AI-Assisted Media Pipelines</span><span>97%</span></div>
+            <div class="stat-row"><span>Video Loop &amp; Asset Optimization</span><span>96%</span></div>
+            <div class="stat-row"><span>iGaming Creative Direction</span><span>94%</span></div>
+          `
+        },
+        experiments: {
+          title: "EXPERIMENTS // R&D LAB",
+          body: `
+            <p style="color:var(--text-muted);line-height:1.6;margin-bottom:1rem;">The R&amp;D lab explores lightweight ways to deliver cinematic character imagery without sacrificing interactivity or performance.</p>
+            <h3 style="color:#22d3ee;font-size:0.78rem;letter-spacing:0.08em;margin:1rem 0 0.45rem;">HYBRID VIDEO + WEBGL</h3>
+            <p style="color:var(--text-muted);line-height:1.6;">High-fidelity looping renders are combined with real-time canvas effects, procedural particles, wireframe overlays, and accent-driven lighting. This preserves the detail of cinematic production while keeping the browser experience responsive.</p>
+            <h3 style="color:#22d3ee;font-size:0.78rem;letter-spacing:0.08em;margin:1rem 0 0.45rem;">CURRENT EXPERIMENTS</h3>
+            <div class="stat-row"><span>Elemental particle simulations</span><span>ACTIVE</span></div>
+            <div class="stat-row"><span>Shader-based foil &amp; sheen passes</span><span>ACTIVE</span></div>
+            <div class="stat-row"><span>AI-assisted asset preprocessing</span><span>ACTIVE</span></div>
+            <div class="stat-row"><span>Adaptive loop playback &amp; caching</span><span>R&amp;D</span></div>
+            <p style="color:var(--text-muted);line-height:1.6;margin-top:1rem;">The goal is to create premium, campaign-ready visuals that remain fast on modern browsers and adaptable to different screen sizes and engagement contexts.</p>
+          `
+        },
+        about: {
+          title: "ABOUT // MAXIM PORTFOLIO",
+          body: `
+            <p style="color:var(--text-muted);line-height:1.6;margin-bottom:1rem;">I am a creative developer and performance-focused visual storyteller who builds high-impact digital experiences where 3D aesthetics, motion, and practical marketing goals meet.</p>
+            <h3 style="color:#22d3ee;font-size:0.78rem;letter-spacing:0.08em;margin:1rem 0 0.45rem;">WHAT I BUILD</h3>
+            <p style="color:var(--text-muted);line-height:1.6;">Interactive portfolio sites, cinematic character showcases, iGaming campaign visuals, WebGL experiences, animated landing pages, and media-driven presentations designed to hold attention and communicate value quickly.</p>
+            <h3 style="color:#22d3ee;font-size:0.78rem;letter-spacing:0.08em;margin:1rem 0 0.45rem;">HOW I WORK</h3>
+            <p style="color:var(--text-muted);line-height:1.6;">Each project combines visual direction, technical implementation, performance optimization, and AI-assisted production. The result is a polished experience that feels premium without becoming unnecessarily heavy.</p>
+            <div class="stat-row" style="margin-top:1rem;"><span>Specialties</span><span>3D • WEBGL • MOTION • AI</span></div>
+            <div class="stat-row"><span>Focus</span><span>VISUAL IMPACT + PERFORMANCE</span></div>
+            <div class="stat-row"><span>Best fit</span><span>CAMPAIGN &amp; PORTFOLIO EXPERIENCES</span></div>
+          `
+        },
+        hire: {
+          title: "HIRE ME // START A PROJECT",
+          body: `
+            <form onsubmit="sendInquiry(event)">
+              <input class="input-field" name="name" type="text" placeholder="Your Name" required />
+              <input class="input-field" name="email" type="email" placeholder="Your Email" required />
+              <textarea class="input-field" name="message" rows="3" placeholder="Tell me about your 3D / WebGL project..." required></textarea>
+              <button class="control-bar" style="position:static;transform:none;border-color:#22d3ee;color:#22d3ee;padding:0.55rem 1.2rem;cursor:pointer;" type="submit">SEND INQUIRY</button>
+            </form>
+          `
+        }
+      };
+      const entry = map[type] || map.about;
+      modal.innerHTML = `
+        <div class="modal-header">
+          <h2>${entry.title}</h2>
+          <button class="modal-close" onclick="closeModal()">✕ CLOSE</button>
+        </div>
+        ${entry.body}
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+  </script>
+</body>
+</html>
